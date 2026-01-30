@@ -1,0 +1,4 @@
+CREATE TABLE `leave_permission_approvals` (`id` VARCHAR(50) NOT NULL , `leave_permission_id` VARCHAR(50) NOT NULL , `approval_flow_id` VARCHAR(50) NOT NULL , `approval_flow_detail_id` VARCHAR(50) NOT NULL , `step_order` VARCHAR(10) NOT NULL , `role_id` VARCHAR(50) NOT NULL , `status` VARCHAR(100) NOT NULL , `description` TEXT NOT NULL , `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP , `updated_at` DATETIME on update CURRENT_TIMESTAMP NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `leave_permission_approvals` ADD `status_set_by` VARCHAR(50) NOT NULL AFTER `description`;
+ALTER TABLE `leave_permission_approvals` ADD `status_set_at` DATETIME NULL DEFAULT NULL AFTER `status_set_by`;
+ALTER TABLE `leave_permission_approvals` ADD `office_id` VARCHAR(50) NOT NULL AFTER `role_id`;
